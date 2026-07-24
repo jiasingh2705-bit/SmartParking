@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🚗 Smart Parking</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+
+body{
+
+min-height:100vh;
+
+background:
+linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),
+url("images/parking-bg.jpg");
+
+background-size:cover;
+
+background-position:center;
+
+background-attachment:fixed;
+
+color:white;
+
+}
+
+
+
+header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:25px 70px;
+
+background:rgba(255,255,255,0.1);
+
+backdrop-filter:blur(15px);
+
+}
+
+
+
+.logo{
+
+font-size:32px;
+
+font-weight:bold;
+
+color:#00ffd5;
+
+}
+
+
+
+nav button{
+
+margin-left:15px;
+
+padding:14px 32px;
+
+border:none;
+
+border-radius:30px;
+
+font-size:17px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+
+
+.start{
+
+background:#00c896;
+
+color:white;
+
+}
+
+
+
+.admin{
+
+background:#9b59b6;
+
+color:white;
+
+}
+.exit{
+background:#ff9800;
+color:white;
+}
+
+.exit:hover{
+transform:translateY(-4px);
+box-shadow:0 0 20px white;
+}
+
+
+.start:hover,
+.admin:hover,
+.exit.hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 0 20px white;
+
+}
+
+
+
+
+
+.hero{
+
+text-align:center;
+
+padding-top:90px;
+
+}
+
+
+
+.hero h1{
+
+font-size:65px;
+
+margin-bottom:15px;
+
+}
+
+
+
+.hero p{
+
+font-size:24px;
+
+color:#ddd;
+
+}
+
+
+
+#clock{
+
+margin-top:15px;
+
+color:#00ffd5;
+
+}
+
+
+
+
+.stats{
+
+display:flex;
+
+justify-content:center;
+
+gap:35px;
+
+margin-top:60px;
+
+flex-wrap:wrap;
+
+}
+
+
+
+
+.card{
+
+width:240px;
+
+padding:35px;
+
+background:rgba(255,255,255,0.12);
+
+backdrop-filter:blur(15px);
+
+border-radius:25px;
+
+text-align:center;
+
+box-shadow:0 10px 30px black;
+
+transition:.4s;
+
+}
+
+
+
+.card:hover{
+
+transform:translateY(-10px);
+
+}
+
+
+
+.card h2{
+
+font-size:40px;
+
+color:#00ffd5;
+
+margin-bottom:10px;
+
+}
+
+
+
+.card p{
+
+font-size:18px;
+
+}
+
+
+
+
+
+.image{
+
+text-align:center;
+
+margin-top:60px;
+
+padding:30px;
+
+}
+
+
+
+.image img{
+
+width:100%;
+
+max-width:2000px;
+
+border-radius:25px;
+
+box-shadow:0 0 30px black;
+
+}
+
+
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+
+<div class="logo">
+
+🚗 Smart Parking
+
+</div>
+
+
+<nav>
+
+<button class="start" onclick="window.location.href='slots.html'">
+Get Started
+</button>
+
+<button class="exit" onclick="window.location.href='exit.html'">
+Exit Parking
+</button>
+
+
+<button class="admin" id="adminBtn">
+Admin Login
+</button>
+
+</nav>
+
+
+</header>
+
+
+
+<section class="hero">
+
+
+<h1>
+
+Smart Parking
+
+</h1>
+
+
+<p>
+
+Fast • Secure • Easy Parking Solution
+
+</p>
+
+
+<br>
+
+
+<h2 id="clock"></h2>
+
+
+</section>
+
+
+
+<div class="stats">
+
+
+<div class="card">
+
+<h2 id="vehicle">0</h2>
+
+<p>Vehicles Today</p>
+
+</div>
+
+
+<div class="card">
+
+<h2 id="available">3</h2>
+
+<p>Available Slots</p>
+
+</div>
+
+
+<div class="card">
+
+<h2>₹5420</h2>
+
+<p>Today's Revenue</p>
+
+</div>
+
+
+<div class="card">
+
+<h2>4.9⭐</h2>
+
+<p>Customer Rating</p>
+
+</div>
+
+
+</div>
+
+
+
+<div class="image">
+
+<img src="images/Images.jpg.jpeg">
+
+</div>
+<!-- Admin Login Popup -->
+
+<div id="adminModal"
+style="
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.75);
+justify-content:center;
+align-items:center;
+backdrop-filter:blur(10px);
+">
+
+
+<div style="
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(20px);
+padding:40px;
+border-radius:25px;
+width:380px;
+text-align:center;
+box-shadow:0 0 35px black;
+color:white;
+">
+
+
+<h2 style="color:#00ffd5;font-size:32px;">
+🚗 Admin Login
+</h2>
+
+
+<p>
+Smart Parking Control Panel
+</p>
+
+
+<br>
+
+
+<input
+type="text"
+id="adminID"
+placeholder="Admin ID"
+style="
+width:100%;
+padding:14px;
+border-radius:12px;
+border:none;
+margin-bottom:15px;
+">
+
+
+<input
+type="password"
+id="adminPassword"
+placeholder="Password"
+style="
+width:100%;
+padding:14px;
+border-radius:12px;
+border:none;
+">
+
+
+<br><br>
+
+
+<button id="loginBtn"
+style="
+width:100%;
+padding:14px;
+border:none;
+border-radius:30px;
+background:#00c896;
+color:white;
+font-size:18px;
+cursor:pointer;
+">
+
+Login
+
+</button>
+
+
+
+<button onclick="closeAdmin()"
+style="
+width:100%;
+margin-top:10px;
+padding:12px;
+border:none;
+border-radius:30px;
+background:#e53935;
+color:white;
+cursor:pointer;
+">
+
+Close
+
+</button>
+
+<p id="errorMsg" style="color:#ffaaaa;"></p>
+
+
+</div>
+
+</div>
+
+
+
+
+<script>
+
+
+// Live Clock
+
+function updateClock(){
+
+let now=new Date();
+
+document.getElementById("clock").innerHTML=
+now.toLocaleDateString()+" | "+
+now.toLocaleTimeString();
+
+}
+
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+
+
+
+
+
+// Admin Login
+
+const adminBtn=document.getElementById("adminBtn");
+
+const adminModal=document.getElementById("adminModal");
+
+const loginBtn=document.getElementById("loginBtn");
+
+const errorMsg=document.getElementById("errorMsg");
+
+
+
+adminBtn.onclick=function(){
+
+adminModal.style.display="flex";
+
+}
+
+
+
+
+function closeAdmin(){
+
+adminModal.style.display="none";
+
+}
+
+
+
+
+loginBtn.onclick=function(){
+
+
+let id=document.getElementById("adminID").value;
+
+let password=document.getElementById("adminPassword").value;
+
+
+
+if(id==="admin@123" && password==="12345"){
+
+
+window.location.href="admin.html";
+
+
+}
+
+else{
+
+
+errorMsg.innerHTML="❌ Incorrect ID or Password";
+
+
+}
+
+
+}
+
+
+
+
+
+
+
+// Card Animation
+
+const cards=document.querySelectorAll(".card");
+
+
+cards.forEach((card,index)=>{
+
+
+card.style.opacity="0";
+
+card.style.transform="translateY(50px)";
+
+
+
+setTimeout(()=>{
+
+
+card.style.transition="0.7s";
+
+card.style.opacity="1";
+
+card.style.transform="translateY(0)";
+
+
+},index*250);
+
+
+});
+
+
+</script>
+
+
+</body>
+
+</html>

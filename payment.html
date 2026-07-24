@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>🚗 Sarhad Smart Parking - Payment</title>
+
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:'Poppins',Arial,sans-serif;
+}
+
+
+body{
+
+margin:0;
+
+min-height:100vh;
+
+background:
+linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),
+url("images/parking-bg.jpg");
+
+background-size:cover;
+
+background-position:center;
+
+background-attachment:fixed;
+
+color:white;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+}
+
+
+/* Payment Card */
+
+.container{
+
+background:rgba(255,255,255,0.15);
+
+backdrop-filter:blur(15px);
+
+padding:40px;
+
+width:500px;
+
+border-radius:25px;
+
+box-shadow:0 0 30px black;
+
+}
+
+
+
+h2{
+
+text-align:center;
+
+font-size:35px;
+
+color:#00ffd5;
+
+margin-bottom:30px;
+
+}
+
+
+
+.form-group{
+
+display:flex;
+
+flex-direction:column;
+
+margin-bottom:20px;
+
+}
+
+
+
+label{
+
+font-size:18px;
+
+font-weight:bold;
+
+}
+
+
+
+input,select{
+
+width:100%;
+
+padding:14px;
+
+font-size:17px;
+
+margin-top:8px;
+
+border:none;
+
+border-radius:12px;
+
+}
+
+
+
+input:focus,select:focus{
+
+outline:none;
+
+box-shadow:0 0 15px cyan;
+
+}
+
+
+
+/* Payment Option */
+
+#cashSection,#upiSection{
+
+display:none;
+
+text-align:center;
+
+background:rgba(0,255,213,0.15);
+
+padding:20px;
+
+border-radius:15px;
+
+}
+
+
+
+button{
+
+padding:14px 30px;
+
+font-size:18px;
+
+background:#00c896;
+
+color:white;
+
+border:none;
+
+border-radius:30px;
+
+cursor:pointer;
+
+margin:10px;
+
+}
+
+
+
+button:hover{
+
+background:#008f6a;
+
+transform:scale(1.05);
+
+}
+
+
+
+#qrImage{
+
+border-radius:15px;
+
+background:white;
+
+padding:10px;
+
+}
+
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>💳 Smart Payment</h2>
+
+
+
+<div class="form-group">
+
+<label>🅿️ Slot Number</label>
+
+<input type="text" id="slotPayment" readonly>
+
+</div>
+
+
+
+<div class="form-group">
+
+<label>💰 Parking Amount</label>
+
+<input type="text" id="parkingAmount" readonly>
+
+</div>
+
+
+
+<div class="form-group">
+
+<select id="paymentMethod" onchange="showPayment()">
+
+<option value="">Select Payment Method</option>
+
+<option value="cash">Cash</option>
+
+<option value="upi">UPI</option>
+
+</select>
+
+</div>
+
+
+
+<!-- Cash -->
+
+<div id="cashSection">
+
+
+<label>Cash Amount</label>
+
+<input type="text" id="cashAmount" readonly>
+
+
+
+<button onclick="cashNext()">
+Pay Cash
+</button>
+
+
+</div>
+
+
+
+
+<!-- UPI -->
+
+<div id="upiSection">
+
+
+<label>UPI Amount</label>
+
+<input type="text" id="upiAmount" readonly>
+
+
+
+<button onclick="generateQR()">
+Generate QR
+</button>
+
+
+<br><br>
+
+
+<img id="qrImage" width="220">
+
+
+
+<br>
+
+
+<button onclick="upiNext()">
+Pay UPI
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+<button onclick="goBack()">
+⬅ Back
+</button>
+<script>
+
+
+// Show payment option
+
+function showPayment(){
+
+let method=document.getElementById("paymentMethod").value;
+
+
+document.getElementById("cashSection").style.display="none";
+
+document.getElementById("upiSection").style.display="none";
+
+
+if(method=="cash"){
+
+document.getElementById("cashSection").style.display="block";
+
+}
+
+
+if(method=="upi"){
+
+document.getElementById("upiSection").style.display="block";
+
+}
+
+
+}
+
+
+
+// Cash Payment
+
+function cashNext(){
+
+let amount=localStorage.getItem("paidAmount");
+
+
+if(!amount){
+
+alert("Amount not available");
+
+return;
+
+}
+
+
+
+let receipt="R"+Date.now();
+
+
+localStorage.setItem("receiptNo",receipt);
+
+localStorage.setItem("paymentMethod","Cash");
+
+localStorage.setItem("paidAmount",amount);
+
+
+
+alert("✅ Cash Payment Successful");
+
+
+window.location.href="receipt.html";
+
+}
+
+
+
+// Generate QR
+
+function generateQR(){
+
+
+let amount=localStorage.getItem("paidAmount");
+
+
+if(!amount){
+
+alert("Amount not available");
+
+return;
+
+}
+
+
+
+let upi=
+"upi://pay?pa=jiasingh2705@okaxis&pn=SarhadParking&am="+amount;
+
+
+
+document.getElementById("qrImage").src=
+
+"https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="
+
++encodeURIComponent(upi);
+
+
+
+alert("✅ QR Generated");
+
+
+}
+
+
+
+// UPI Payment
+
+function upiNext(){
+
+
+let amount=localStorage.getItem("paidAmount");
+
+
+if(!amount){
+
+alert("Amount not available");
+
+return;
+
+}
+
+
+
+let receipt="R"+Date.now();
+
+
+localStorage.setItem("receiptNo",receipt);
+
+localStorage.setItem("paymentMethod","UPI");
+
+localStorage.setItem("paidAmount",amount);
+
+
+
+alert("✅ UPI Payment Successful");
+
+
+window.location.href="receipt.html";
+
+
+}
+
+
+
+
+function goBack(){
+
+window.location.href="regis.html";
+
+}
+
+
+
+
+// Auto load slot and amount
+
+window.onload=function(){
+
+
+let slot=localStorage.getItem("slot");
+
+
+if(slot){
+
+document.getElementById("slotPayment").value=slot;
+
+}
+
+
+
+let amount=localStorage.getItem("paidAmount");
+
+
+if(amount){
+
+
+document.getElementById("parkingAmount").value="₹"+amount;
+
+
+document.getElementById("cashAmount").value="₹"+amount;
+
+
+document.getElementById("upiAmount").value="₹"+amount;
+
+
+}
+
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

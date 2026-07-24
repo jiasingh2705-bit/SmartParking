@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🚗 Exit Parking</title>
+
+<link rel="stylesheet" href="exit.css">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h1>🚗 Exit Parking</h1>
+
+
+<div class="search-box">
+
+<input type="text" id="userId" placeholder="Enter User ID">
+
+<button onclick="searchUser()">
+Search
+</button>
+
+</div>
+
+
+
+<div id="details" class="details" style="display:none;">
+
+
+<h2>Parking Details</h2>
+
+
+<p>User ID :
+<span id="dUserId"></span>
+</p>
+
+
+<p>Vehicle Number :
+<span id="dVehicle"></span>
+</p>
+
+
+<p>Vehicle Type :
+<span id="dType"></span>
+</p>
+
+
+<p>Slot Number :
+<span id="dSlot"></span>
+</p>
+
+
+<p>Entry Time :
+<span id="dEntry"></span>
+</p>
+
+
+<p>Exit Time :
+<span id="dExit"></span>
+</p>
+
+
+<p>Parking Duration :
+<span id="dDuration"></span>
+</p>
+
+
+<p>Status :
+<span id="dStatus">
+Active
+</span>
+</p>
+
+
+
+</div>
+
+
+
+<div class="buttons">
+
+
+<button class="exit-btn" onclick="confirmExit()">
+
+✅ Confirm Exit
+
+</button>
+
+
+
+<button class="back-btn" onclick="goBack()">
+
+⬅ Back
+
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+
+<script src="exit.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Sarhad Smart Parking Receipt</title>
+
+
+<style>
+
+body{
+
+font-family:Arial,sans-serif;
+
+background:
+linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url("images/parking-bg.jpg");
+
+background-size:cover;
+
+background-position:center;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+min-height:100vh;
+
+}
+
+
+
+.receipt{
+
+width:420px;
+
+background:white;
+
+padding:30px;
+
+border-radius:25px;
+
+box-shadow:0 0 25px black;
+
+}
+
+
+
+.header{
+
+background:#00695c;
+
+color:white;
+
+text-align:center;
+
+padding:20px;
+
+border-radius:18px;
+
+}
+
+
+
+.logo{
+
+font-size:45px;
+
+}
+
+
+.header h2{
+
+margin:5px;
+
+font-size:28px;
+
+}
+
+
+
+.line{
+
+border-top:2px dashed #777;
+
+margin:20px 0;
+
+}
+
+
+
+.details{
+
+display:flex;
+
+justify-content:space-between;
+
+padding:10px 0;
+
+font-size:16px;
+
+}
+
+
+
+.amount{
+
+background:#e0f2f1;
+
+color:#00695c;
+
+padding:18px;
+
+border-radius:12px;
+
+text-align:center;
+
+font-size:28px;
+
+font-weight:bold;
+
+}
+
+
+
+.footer{
+
+text-align:center;
+
+font-size:15px;
+
+color:#555;
+
+margin-top:20px;
+
+}
+
+
+
+button{
+
+width:100%;
+
+padding:14px;
+
+margin-top:12px;
+
+background:#00695c;
+
+color:white;
+
+border:none;
+
+border-radius:10px;
+
+font-size:17px;
+
+cursor:pointer;
+
+}
+
+
+
+button:hover{
+
+background:#004d40;
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="receipt">
+
+
+<div class="header">
+
+<div class="logo">🚗</div>
+
+<h2>SARHAD PARKING</h2>
+
+<p>Smart Parking Receipt</p>
+
+</div>
+
+
+
+<div class="line"></div>
+
+
+
+<div class="details">
+<span>Receipt No</span>
+<b id="receiptNo"></b>
+</div>
+
+
+<div class="details">
+<span>Slot No</span>
+<b id="slot"></b>
+</div>
+
+
+<div class="details">
+<span>User ID</span>
+<b id="uid"></b>
+</div>
+
+
+<div class="details">
+<span>Vehicle No</span>
+<b id="vehicle"></b>
+</div>
+
+
+<div class="details">
+<span>Vehicle Type</span>
+<b id="type"></b>
+</div>
+
+
+<div class="details">
+<span>Parking Hours</span>
+<b id="hours"></b>
+</div>
+
+
+<div class="details">
+<span>Payment</span>
+<b id="payment"></b>
+</div>
+
+
+
+<div class="line"></div>
+
+
+
+<div class="amount">
+
+TOTAL : ₹<span id="amount"></span>
+
+</div>
+
+
+
+<div class="footer">
+
+Thank You For Parking With Us 🚘
+
+<br>
+
+Safe Journey ❤️
+
+<br><br>
+
+<span id="dateTime"></span>
+
+</div>
+
+
+
+<button onclick="printReceipt()">
+
+🖨 Print Receipt
+
+</button>
+
+
+<button onclick="submitReceipt()">
+
+✅ Submit & Send WhatsApp
+
+</button>
+
+
+<button onclick="goHome()">
+
+🏠 Home
+
+</button>
+
+
+</div>
+<script>
+
+window.onload=function(){
+
+
+let receiptNo=localStorage.getItem("receiptNo") || 
+("R"+Date.now());
+
+
+let slot=localStorage.getItem("slot") || "";
+
+let uid=localStorage.getItem("uid") || "";
+
+let vehicle=localStorage.getItem("vehicle") || "";
+
+let type=localStorage.getItem("vehType") || "";
+
+let hours=localStorage.getItem("hours") || "";
+
+let amount=localStorage.getItem("paidAmount") || "";
+
+let payment=localStorage.getItem("paymentMethod") || "";
+
+
+
+document.getElementById("receiptNo").innerHTML=receiptNo;
+
+document.getElementById("slot").innerHTML=slot;
+
+document.getElementById("uid").innerHTML=uid;
+
+document.getElementById("vehicle").innerHTML=vehicle;
+
+document.getElementById("type").innerHTML=type;
+
+document.getElementById("hours").innerHTML=hours+" Hours";
+
+document.getElementById("amount").innerHTML=amount;
+
+document.getElementById("payment").innerHTML=payment;
+
+
+
+document.getElementById("dateTime").innerHTML=
+new Date().toLocaleString();
+
+
+
+localStorage.setItem("receiptNo",receiptNo);
+
+
+}
+
+
+
+
+// Print Receipt
+
+function printReceipt(){
+
+window.print();
+
+}
+
+
+
+
+
+// Save + WhatsApp
+
+function submitReceipt(){
+
+let save = confirm(
+"Do you want to save receipt?"
+);
+
+
+if(save){
+
+let adminData =
+JSON.parse(localStorage.getItem("adminData")) || [];
+
+
+let receipt = {
+
+receiptNo:
+document.getElementById("receiptNo").innerHTML,
+
+slot:
+document.getElementById("slot").innerHTML,
+
+uid:
+document.getElementById("uid").innerHTML,
+
+vehicle:
+document.getElementById("vehicle").innerHTML,
+
+type:
+document.getElementById("type").innerHTML,
+
+hours:
+document.getElementById("hours").innerHTML,
+
+amount:
+document.getElementById("amount").innerHTML,
+
+payment:
+document.getElementById("payment").innerHTML,
+
+time:
+new Date().toLocaleString()
+
+};
+
+
+adminData.push(receipt);
+
+
+localStorage.setItem(
+"adminData",
+JSON.stringify(adminData)
+);
+
+
+alert("✅ Receipt Saved Successfully");
+
+}
+
+
+// WhatsApp Direct Customer Chat
+
+let mobile = localStorage.getItem("mobile");
+
+
+let message =
+
+"🚗 SARHAD SMART PARKING%0A%0A"+
+
+"Receipt No: "+
+document.getElementById("receiptNo").innerHTML+
+
+"%0ASlot: "+
+document.getElementById("slot").innerHTML+
+
+"%0AVehicle: "+
+document.getElementById("vehicle").innerHTML+
+
+"%0AAmount: ₹"+
+document.getElementById("amount").innerHTML+
+
+"%0APayment: "+
+document.getElementById("payment").innerHTML+
+
+"%0A%0AThank You ❤️";
+
+
+window.open(
+"https://wa.me/91"+mobile+"?text="+message,
+"_blank"
+);
+
+}
+function goHome(){
+
+window.location.href="index.html";
+
+}
+
+
+
+</script>
+
+
+</body>
+
+</html>

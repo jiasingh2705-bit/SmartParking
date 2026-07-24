@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Parking</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.8)),
+url("parking-bg.jpg");
+
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+color:white;
+
+}
+
+header{
+
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+
+padding:20px;
+
+text-align:center;
+
+box-shadow:0 0 20px rgba(0,0,0,.5);
+
+}
+
+header h1{
+
+font-size:42px;
+
+color:#00ffd5;
+
+}
+
+.running{
+
+margin-top:15px;
+
+font-size:18px;
+
+font-weight:bold;
+
+color:#ffd700;
+
+white-space:nowrap;
+
+overflow:hidden;
+
+}
+
+.running span{
+
+display:inline-block;
+
+padding-left:100%;
+
+animation:move 12s linear infinite;
+
+}
+
+@keyframes move{
+
+0%{
+transform:translateX(0);
+}
+
+100%{
+transform:translateX(-100%);
+}
+
+}
+
+.dashboard{
+
+display:flex;
+
+justify-content:center;
+
+gap:20px;
+
+flex-wrap:wrap;
+
+margin:30px;
+
+}
+
+.card{
+
+width:220px;
+
+padding:20px;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(15px);
+
+border-radius:18px;
+
+text-align:center;
+
+transition:.4s;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 0 20px cyan;
+
+}
+
+.card h2{
+
+font-size:35px;
+
+color:#00ffd5;
+
+}
+
+.card p{
+
+margin-top:8px;
+
+font-size:18px;
+
+}
+
+.parking{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(90px,1fr));
+
+gap:18px;
+
+padding:30px;
+
+max-width:1100px;
+
+margin:auto;
+
+}
+
+.slot{
+
+height:90px;
+
+background:#00c896;
+
+border-radius:18px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.4s;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.slot:hover{
+
+transform:scale(1.08);
+
+}
+
+.slot img{
+
+width:120px;
+height:150px;
+
+display:none;
+
+position:absolute;
+
+}
+
+.occupied{
+
+background:#e74c3c;
+
+box-shadow:0 0 15px red;
+
+}
+
+.occupied img{
+
+display:block;
+
+}
+
+.available{
+
+box-shadow:0 0 15px #00ff99;
+
+}
+
+.buttons{
+
+text-align:center;
+
+margin:40px;
+
+}
+
+button{
+
+padding:14px 35px;
+
+border:none;
+
+border-radius:30px;
+
+font-size:18px;
+
+cursor:pointer;
+
+margin:10px;
+
+background:#00c896;
+
+color:white;
+
+transition:.4s;
+
+}
+
+button:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 0 20px cyan;
+
+}
+
+</style>
+
+</head>
+
+<body>
+    <header>
+
+<h1>🚗 Smart Parking</h1>
+
+<div class="running">
+<span>
+🚗 Click a slot to book • Double-click to release • Red = Occupied • Green = Available
+</span>
+</div>
+
+</header>
+
+<div class="dashboard">
+
+<div class="card">
+<h2 id="totalSlots">30</h2>
+<p>Total Slots</p>
+</div>
+
+<div class="card">
+<h2 id="availableSlots">30</h2>
+<p>Available</p>
+</div>
+
+<div class="card">
+<h2 id="occupiedSlotsCount">0</h2>
+<p>Occupied</p>
+</div>
+
+<div class="card">
+<h2 id="occupancyPercent">0%</h2>
+<p>Occupancy</p>
+</div>
+
+</div>
+
+<div style="text-align:center;margin:20px;">
+
+<input
+type="number"
+id="searchSlot"
+placeholder="Search Slot Number"
+style="
+padding:12px;
+width:250px;
+border-radius:25px;
+border:none;
+font-size:16px;">
+
+<button onclick="findSlot()">
+Search
+</button>
+
+</div>
+
+<div style="
+width:80%;
+height:20px;
+background:#333;
+margin:20px auto;
+border-radius:20px;
+overflow:hidden;">
+
+<div id="progressBar"
+style="
+height:100%;
+width:0%;
+background:#00ff99;
+transition:1s;">
+</div>
+
+</div>
+
+<div class="parking" id="parkingArea"></div>
+
+<div class="buttons">
+
+<button onclick="goNext()">
+Next →
+</button>
+
+<button onclick="window.location.href='index.html'">
+🏠 Home
+</button>
+
+</div>
+
+<div id="toast"
+style="
+position:fixed;
+bottom:30px;
+right:30px;
+background:#00c896;
+color:white;
+padding:15px 25px;
+border-radius:12px;
+display:none;
+font-weight:bold;
+box-shadow:0 0 20px black;">
+</div>
+<script>
+
+const parking=document.getElementById("parkingArea");
+const toast=document.getElementById("toast");
+
+let occupiedSlots=JSON.parse(localStorage.getItem("occupiedSlots"))||[];
+
+function updateDashboard(){
+
+const total=30;
+const occupied=occupiedSlots.length;
+const available=total-occupied;
+const percent=Math.round((occupied/total)*100);
+
+document.getElementById("availableSlots").innerHTML=available;
+document.getElementById("occupiedSlotsCount").innerHTML=occupied;
+document.getElementById("occupancyPercent").innerHTML=percent+"%";
+
+document.getElementById("progressBar").style.width=percent+"%";
+
+if(percent>80){
+document.getElementById("progressBar").style.background="#e74c3c";
+}else{
+document.getElementById("progressBar").style.background="#00ff99";
+}
+
+}
+
+function showToast(msg){
+
+toast.innerHTML=msg;
+toast.style.display="block";
+
+setTimeout(()=>{
+toast.style.display="none";
+},2500);
+
+}
+
+for(let i=1;i<=30;i++){
+
+const slot=document.createElement("div");
+
+slot.className="slot available";
+
+slot.innerHTML=`
+<div>Slot ${i}</div>
+<div id="status${i}">Available</div>
+<img src="images/car.jpg.png">
+`;
+
+if(occupiedSlots.includes(i)){
+
+slot.classList.remove("available");
+slot.classList.add("occupied");
+
+slot.querySelector("#status"+i).innerHTML="Occupied";
+
+}
+
+slot.onclick=function(){
+
+if(occupiedSlots.length>=30){
+
+alert("🚫 Parking Full!\nNo Slots Available.");
+
+return;
+
+}
+
+if(!occupiedSlots.includes(i)){
+
+occupiedSlots.push(i);
+
+localStorage.setItem("occupiedSlots",JSON.stringify(occupiedSlots));
+
+slot.classList.remove("available");
+slot.classList.add("occupied");
+
+slot.querySelector("#status"+i).innerHTML="Occupied";
+
+localStorage.setItem("selectedSlot",i);
+
+updateDashboard();
+
+showToast("✅ Slot "+i+" Booked");
+
+}
+
+}
+
+slot.ondblclick=function(){
+
+occupiedSlots=occupiedSlots.filter(x=>x!==i);
+
+localStorage.setItem("occupiedSlots",JSON.stringify(occupiedSlots));
+
+slot.classList.remove("occupied");
+slot.classList.add("available");
+
+slot.querySelector("#status"+i).innerHTML="Available";
+
+updateDashboard();
+
+showToast("🚗 Slot "+i+" Released");
+
+}
+
+parking.appendChild(slot);
+
+}
+
+updateDashboard();
+
+function goNext(){
+
+window.location.href="regis.html";
+
+}
+
+function findSlot(){
+
+const no=parseInt(document.getElementById("searchSlot").value);
+
+if(isNaN(no)||no<1||no>30){
+
+alert("Enter Slot Number between 1 and 30");
+
+return;
+
+}
+
+const slots=document.querySelectorAll(".slot");
+
+slots[no-1].scrollIntoView({
+
+behavior:"smooth",
+block:"center"
+
+});
+
+slots[no-1].style.boxShadow="0 0 30px yellow";
+
+setTimeout(()=>{
+
+slots[no-1].style.boxShadow="";
+
+},2500);
+
+}
+
+</script>
+
+</body>
+</html>
